@@ -27,9 +27,9 @@ void SettingsManager::init() {
 		altDisablesZoom = enable;
 	});
 
-	zoomSensitivity = Mod::get()->getSettingValue<float>("zoom-sensitivity");
-	listenForSettingChanges<float>("zoom-sensitivity", [&](float sensitivity) {
-		zoomSensitivity = sensitivity;
+	zoomSensitivity = static_cast<float>(Mod::get()->getSettingValue<double>("zoom-sensitivity"));
+	listenForSettingChanges<double>("zoom-sensitivity", [&](double sensitivity) {
+		zoomSensitivity = static_cast<float>(sensitivity);
 	});
 
 	#endif // GEODE_IS_DESKTOP
